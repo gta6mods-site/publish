@@ -1,0 +1,33 @@
+name: Publish to GTA 6 Mods
+description: Update your mod on gta6mods.site from a GitHub release.
+author: gta6mods.site
+branding:
+  icon: upload-cloud
+  color: blue
+inputs:
+  file:
+    description: Zip to publish, for example dist/my-mod.zip. Wildcards work if they match one file. Without it, the zip attached to the release is used.
+    required: false
+  version:
+    description: Version to publish. Uses the tag by default.
+    required: false
+  folder:
+    description: Folder with mod.yml and the listing texts.
+    required: false
+    default: .gta6mods
+  prerelease:
+    description: Set to true to publish prereleases too.
+    required: false
+    default: 'false'
+  token:
+    description: Token used to download the zip from the release.
+    required: false
+    default: ${{ github.token }}
+outputs:
+  version:
+    description: Version that is on the site after this run.
+  url:
+    description: Link to the mod page.
+runs:
+  using: node24
+  main: dist/index.cjs
